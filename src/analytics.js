@@ -34,6 +34,13 @@ export function initAnalytics() {
     gtag('config', GA_ID, { send_page_view: false });
 }
 
+// A named GA4 event, e.g. trackEvent('sign_up', { method: 'newsletter' }).
+// No-ops like everything else here when GA isn't configured.
+export function trackEvent(name, params = {}) {
+    if (!GA_ID || typeof window.gtag !== 'function') return;
+    window.gtag('event', name, params);
+}
+
 export function trackPageview(path) {
     if (!GA_ID || typeof window.gtag !== 'function') return;
     window.gtag('event', 'page_view', {

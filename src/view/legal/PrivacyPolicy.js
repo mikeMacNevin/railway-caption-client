@@ -15,13 +15,17 @@ function PrivacyPolicy() {
             </div>
 
             <div className="legal-page">
-                <p className="legal-updated">Last updated: October 2026</p>
+                <p className="legal-updated">Last updated: November 2026</p>
 
                 <p>caption.news ("we," "the site") aggregates news headlines from other publishers and links out to their websites. This page explains what information we collect from visitors, and what we don't.</p>
 
                 <h2>Information we collect</h2>
                 <p>We use Google Analytics to understand how people use the site — things like device and browser type, approximate location (derived from IP address, not precise location), which pages are viewed, how long you stay, and what site referred you here. Google Analytics sets cookies to do this.</p>
-                <p>We don't show ads, and we don't have user accounts, sign-ups, or comments, so we never collect your name, email address, or any account information directly. We don't know who you are.</p>
+                <p>We don't show ads, and we don't have user accounts or comments. The only personal information we ever ask for is your email address, and only if you choose to subscribe to the briefing by email (see below). If you don't subscribe, we don't know who you are.</p>
+
+                <h2>Email newsletter</h2>
+                <p>If you subscribe to the daily briefing by email, we store your email address, the date you signed up, and which part of the site you signed up from. Subscriptions are handled by our email provider, <a href="https://buttondown.com/legal/privacy" target="_blank" rel="noopener noreferrer">Buttondown</a>, which keeps the subscriber list and sends the emails. Buttondown may also record whether an email was opened or a link clicked, which helps us see whether the briefing is useful.</p>
+                <p>We use your address only to send the briefing and the occasional note about caption.news itself. We never sell it or share it with advertisers. Every email has a one-click unsubscribe link, and unsubscribing stops all email from us. You can also ask us to delete your address entirely at the contact address below.</p>
 
                 <h2>Cookies</h2>
                 <p>Google Analytics sets first- and third-party cookies to distinguish visitors and measure usage. You can block or delete cookies at any time through your browser settings; the site works fine without them, though we won't be able to tell you were here.</p>
@@ -30,7 +34,7 @@ function PrivacyPolicy() {
                 <p>Every headline on caption.news links to the original article on the publisher's own website. Once you click through, you're on their site, subject to their privacy policy and practices — we have no control over, and no visibility into, what happens there.</p>
 
                 <h2>How information is used and shared</h2>
-                <p>We use analytics data to understand what's popular, fix what's broken, and improve the site. We don't sell personal information, and we don't share it with anyone beyond the service providers who help us run the site (currently, Google Analytics — see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> for how they handle that data).</p>
+                <p>We use analytics data to understand what's popular, fix what's broken, and improve the site. We don't sell personal information, and we don't share it with anyone beyond the service providers who help us run the site (currently Google Analytics, for site usage — see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> — and Buttondown, for email subscribers).</p>
 
                 <h2>Your choices</h2>
                 <p>You can opt out of Google Analytics tracking across all websites using <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google's browser opt-out add-on</a>, or block cookies generally in your browser's privacy settings.</p>

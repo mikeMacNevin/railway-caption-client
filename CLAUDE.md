@@ -7,7 +7,11 @@ A Create React App frontend (React 19, react-router 7, react-bootstrap, SCSS) se
 - `npm run dev` is the CRA dev server, for local work. `npm run build`, then `npm start`, runs the production setup: `server.js` serves `build/`.
 - `server.js` is **not SSR**. It rewrites the `<head>` (title, description, OG/Twitter tags, canonical) per route, so link unfurlers and crawlers see real meta. Route meta lives in `src/seoMeta.js`, which is shared with react-helmet-async on the client so the two can't drift apart.
 - `server.js` also builds these server-side: `/sitemap.xml`, `/briefing/feed.xml` (RSS), `/og/briefing/:date.png` (OG images rendered with resvg; see `ogImage.js`), and briefing and category page bodies for crawlers (`briefingPage.js`, `categoryPage.js`). It also 301-redirects the apex domain to `www`.
-- Env vars `REACT_APP_API_URL` and `REACT_APP_GA_MEASUREMENT_ID` are **baked in at build time**. Changing them needs a rebuild.
+- Env vars `REACT_APP_API_URL`, `REACT_APP_GA_MEASUREMENT_ID` and `REACT_APP_BUTTONDOWN_USERNAME` are **baked in at build time**. Changing them needs a rebuild.
+
+## Email newsletter
+
+`src/view/newsletter/NewsletterSignup.js` is the Buttondown signup form. The full version is under the briefing; the compact one is in the Front Page summary box. It renders nothing unless `REACT_APP_BUTTONDOWN_USERNAME` is set. It must stay a real HTML form post (Buttondown says never use fetch). It posts into a new tab, and each signup records `metadata__source` and a GA4 `sign_up` event. If the form or its fields change, update the "Email newsletter" section of the privacy policy too.
 
 ## Routes (`src/view/routes/RouterView.js`)
 

@@ -78,7 +78,8 @@
 @mixin collapsed-overview {
   .category-overview-paragraph + .category-overview-paragraph,
   .category-overview-sources,
-  .category-overview-more {
+  .category-overview-more,
+  .newsletter-signup {
     display: none;
   }
 

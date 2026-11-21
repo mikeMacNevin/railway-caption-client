@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import axios from "axios";
 
 import LoadingScreen from "../loading/LoadingScreen";
+import NewsletterSignup from "../newsletter/NewsletterSignup";
 import { PAGE_META, DEFAULT_IMAGE } from "../../seoMeta";
 import "./Briefing.scss";
 
@@ -192,6 +193,8 @@ function Briefing() {
           </p>
         </article>
       )}
+
+      {status === "ok" && <NewsletterSignup source="briefing-page" />}
 
       {earlier.length > 0 && (
         <nav className="briefing-archive" aria-label="Earlier briefings">

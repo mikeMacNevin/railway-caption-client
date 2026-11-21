@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 
+import NewsletterSignup from "./newsletter/NewsletterSignup";
 import "./CategoryOverview.scss";
 
 // "The day in ___ news" - keyed by route slug.
@@ -121,6 +122,7 @@ function CategoryOverview({ page = HOME }) {
             Open the full briefing
           </Link>
         )}
+        {page === HOME && <NewsletterSignup source="front-page" compact />}
       </div>
       <button
         type="button"
