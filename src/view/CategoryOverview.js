@@ -101,6 +101,7 @@ function CategoryOverview({ page = HOME }) {
       <div className="category-overview-body" id="category-overview-body">
         {overview.paragraphs.map((paragraph, i) => (
           <div className="category-overview-paragraph" key={i}>
+            {paragraph.topic && <h3 className="category-overview-topic">{paragraph.topic}</h3>}
             <p>{paragraph.text}</p>
             <p className="category-overview-sources">
               Sources:{" "}

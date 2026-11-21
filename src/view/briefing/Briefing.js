@@ -165,6 +165,7 @@ function Briefing() {
             const labels = sourceLabels(paragraph.articles);
             return (
               <section className="briefing-paragraph" key={i}>
+                {paragraph.topic && <h2 className="briefing-topic">{paragraph.topic}</h2>}
                 <p>{paragraph.text}</p>
                 <p className="briefing-sources">
                   <span className="briefing-sources-label">Sources</span>

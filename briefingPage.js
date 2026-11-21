@@ -92,7 +92,8 @@ function renderBriefingHtml({ briefing, archive }) {
     const links = paragraph.articles.map((article, i) =>
       `<a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(article.title)}">${escapeHtml(labels[i])}</a>`
     ).join('');
-    return `<section class="briefing-paragraph"><p>${escapeHtml(paragraph.text)}</p>` +
+    const topic = paragraph.topic ? `<h2 class="briefing-topic">${escapeHtml(paragraph.topic)}</h2>` : '';
+    return `<section class="briefing-paragraph">${topic}<p>${escapeHtml(paragraph.text)}</p>` +
       `<p class="briefing-sources"><span class="briefing-sources-label">Sources</span>${links}</p></section>`;
   }).join('');
 
@@ -203,7 +204,8 @@ async function buildFeed() {
       const sources = paragraph.articles
         .map((article) => `<a href="${escapeHtml(article.url)}">${escapeHtml(article.source)}</a>`)
         .join(', ');
-      return `<p>${escapeHtml(paragraph.text)}</p><p><small>Sources: ${sources}</small></p>`;
+      const topic = paragraph.topic ? `<h3>${escapeHtml(paragraph.topic)}</h3>` : '';
+      return `${topic}<p>${escapeHtml(paragraph.text)}</p><p><small>Sources: ${sources}</small></p>`;
     }).join('');
     return `    <item>
       <title>${escapeHtml(briefing.headline)}</title>

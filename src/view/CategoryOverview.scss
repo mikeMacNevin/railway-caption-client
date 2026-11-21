@@ -42,12 +42,23 @@
     margin: 0;
   }
 
-  > p:first-child {
+  > p:first-of-type {
     font-size: 1rem;
     line-height: 1.55;
     color: var(--body-text);
     margin-bottom: 0.2rem;
   }
+}
+
+// Same idea as .briefing-topic: a small bold label where the overview moves
+// on to a different story.
+.category-overview-topic {
+  font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  margin: 0.9rem 0 0.2rem;
 }
 
 .category-overview-sources {
@@ -75,7 +86,7 @@
     margin-bottom: 0.35rem;
   }
 
-  .category-overview-paragraph > p:first-child {
+  .category-overview-paragraph > p:first-of-type {
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -203,7 +214,7 @@
     font-size: 1.15rem;
   }
 
-  .category-overview-paragraph > p:first-child {
+  .category-overview-paragraph > p:first-of-type {
     font-size: 0.95rem;
   }
 }

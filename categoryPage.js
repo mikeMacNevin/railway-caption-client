@@ -63,7 +63,8 @@ function renderOverview(page, overview) {
     const sources = paragraph.articles
       .map((a) => `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.source)}</a>`)
       .join(', ');
-    return `<div class="category-overview-paragraph"><p>${escapeHtml(paragraph.text)}</p>` +
+    const topic = paragraph.topic ? `<h3 class="category-overview-topic">${escapeHtml(paragraph.topic)}</h3>` : '';
+    return `<div class="category-overview-paragraph">${topic}<p>${escapeHtml(paragraph.text)}</p>` +
       `<p class="category-overview-sources">Sources: ${sources}</p></div>`;
   }).join('');
 
