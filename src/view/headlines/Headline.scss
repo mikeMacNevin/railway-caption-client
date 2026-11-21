@@ -104,6 +104,14 @@
     text-overflow: clip;
     line-height: 1.25;
   }
+
+  // Smaller type + a third line so nearly all headlines show in full.
+  // Short ones still sit on 1–2 lines; only very long (~140+ char)
+  // tabloid-style headlines get cut off.
+  .headline-text {
+    font-size: 1.1rem;
+    -webkit-line-clamp: 3;
+  }
 }
 
 @media (max-width: 576px) {
