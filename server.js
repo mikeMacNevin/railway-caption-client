@@ -131,8 +131,9 @@ async function renderBriefingHtmlForPath(requestPath) {
     .replace('<div id="root"></div>', () => `<div id="root">${briefingPage.renderBriefingHtml(loaded)}</div>`);
 }
 
-// /celebs, /sports, ... - the day's category overview and headline list go
-// into the HTML (see categoryPage.js), with the usual per-page meta.
+// The Front Page, /celebs, /sports, ... - the day's briefing or category
+// overview and the headline list go into the HTML (see categoryPage.js), with
+// the usual per-page meta.
 async function renderCategoryHtmlForPath(requestPath) {
   const page = categoryPage.categoryForPath(requestPath);
   if (!page) return null;
@@ -140,7 +141,7 @@ async function renderCategoryHtmlForPath(requestPath) {
   const loaded = await categoryPage.loadCategory(page);
   if (!loaded) return null;
 
-  const seo = renderSeoBlock(PAGE_META[page], `${SITE_URL}/${page}`, {
+  const seo = renderSeoBlock(PAGE_META[page], page === 'home' ? SITE_URL : `${SITE_URL}/${page}`, {
     extraHead: `\n    ${categoryPage.renderCategoryPreload(loaded)}`,
   });
   return indexTemplate

@@ -1,4 +1,5 @@
-// Server-side rendering for the category pages (/celebs, /sports, ...).
+// Server-side rendering for the Front Page and the category pages (/celebs,
+// /sports, ...).
 //
 // Same idea as briefingPage.js: the React app ships an empty shell, so
 // without this a crawler's first look at a category page finds no text at
@@ -30,9 +31,19 @@ const LABELS = {
   science: 'science',
 };
 
+// The Front Page shows the site-wide daily briefing where a category page
+// shows its own overview, as in CategoryOverview.js.
+const HOME = 'home';
+
+// The Front Page is re-scraped every 10 minutes, so its copy is kept only
+// briefly. It also gives up on a slow API sooner: better to send the plain
+// shell than hold up the site's main page.
+const HOME_FETCH = { ttlMs: 60 * 1000, timeoutMs: 1500 };
+
 const CATEGORY_ROUTE_RE = /^\/([a-z]+)\/?$/;
 
 function categoryForPath(requestPath) {
+  if (requestPath === '/') return HOME;
   const match = requestPath.match(CATEGORY_ROUTE_RE);
   return match && LABELS[match[1]] ? match[1] : null;
 }
@@ -40,9 +51,10 @@ function categoryForPath(requestPath) {
 // Returns null if neither the overview nor the headlines could be loaded -
 // the route is then served as the plain shell, exactly as before.
 async function loadCategory(page) {
+  const options = page === HOME ? HOME_FETCH : undefined;
   const [overview, articlesResponse] = await Promise.all([
-    getJson(`/api/summary/category/${page}`),
-    getJson(`/api/articles/${page}`),
+    getJson(page === HOME ? '/api/summary' : `/api/summary/category/${page}`, options),
+    getJson(`/api/articles/${page}`, options),
   ]);
   const articles = (articlesResponse && articlesResponse.articles) || [];
   const hasOverview = overview && Array.isArray(overview.paragraphs);
@@ -68,10 +80,13 @@ function renderOverview(page, overview) {
       `<p class="category-overview-sources">Sources: ${sources}</p></div>`;
   }).join('');
 
-  return `<section class="category-overview server-rendered" aria-label="The day in ${escapeHtml(LABELS[page])} news">` +
-    `<p class="category-overview-kicker">The day in ${escapeHtml(LABELS[page])} news · ${formatDate(overview.date)}</p>` +
+  const kicker = page === HOME ? 'Today&#39;s briefing' : `The day in ${escapeHtml(LABELS[page])} news`;
+  const more = page === HOME ? '<a class="category-overview-more" href="/briefing">Open the full briefing</a>' : '';
+
+  return `<section class="category-overview server-rendered" aria-label="${kicker}">` +
+    `<p class="category-overview-kicker">${kicker} · ${formatDate(overview.date)}</p>` +
     `<h2 class="category-overview-headline">${escapeHtml(overview.headline)}</h2>` +
-    `<div class="category-overview-body" id="category-overview-body">${paragraphs}</div>` +
+    `<div class="category-overview-body" id="category-overview-body">${paragraphs}${more}</div>` +
     // Inert until React takes over - it's there so the first paint looks the
     // same as the live page. CategoryOverview.scss uses .server-rendered to
     // collapse this below desktop and leave it open on desktop.
@@ -86,9 +101,10 @@ function renderHeadline(article) {
 }
 
 function renderCategoryHtml({ page, overview, articles }) {
-  const title = (PAGE_META[page] || {}).title || '';
+  // No heading on the Front Page, as in Home.js.
+  const title = page === HOME ? '' : (PAGE_META[page] || {}).title || '';
   return `<div class="container home-container pt-1">` +
-    `<div class="container-fluid px-0"><h2 class="current-page">${escapeHtml(title)}</h2></div>` +
+    (title ? `<div class="container-fluid px-0"><h2 class="current-page">${escapeHtml(title)}</h2></div>` : '') +
     `<div class="summary-layout">` +
     (overview ? renderOverview(page, overview) : '') +
     `<div class="headline-feed">${articles.map(renderHeadline).join('')}</div></div></div>`;
