@@ -21,7 +21,7 @@ A Create React App frontend (React 19, react-router 7, react-bootstrap, SCSS) se
 
 - `src/view/`: `Home`, `CategoryOverview`, `briefing/`, `headlines/` (with `finance/` and `sports/` widgets), `header/` (with `ThemeToggle`), `footer/`, `search/`, `legal/`, `routes/` (navbar and mobile bottom nav).
 - SCSS sits beside each component. Shared variables are in `src/styles/_variables.scss`, and Bootstrap overrides are in `custom-bootstrap.scss`. Light and dark themes come from `src/theme.js`.
-- From 992px up, the Front Page and category pages are laid out like a newspaper: the overview floats in the first column and the headlines are inline blocks that wrap around it (`CategoryOverview.scss`). Two columns, then three from 1200px.
+- From 992px up, the Front Page and category pages are laid out like a newspaper: the overview floats in the first column and the headlines are inline blocks that wrap around it (`CategoryOverview.scss`). Two columns, then three from 1200px. The masthead, nav bar, page title, columns and footer all share one width, `--page-width` in `src/index.scss`, so their edges line up. Keep new desktop elements on it.
 - Check layout changes at phone, tablet and desktop widths. Recent work tuned headline sizing and truncation per breakpoint, so watch for regressions there.
 
 ## Things in `public/` that must stay

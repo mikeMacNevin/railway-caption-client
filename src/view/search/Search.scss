@@ -123,3 +123,13 @@
     padding: 0.28rem 0.65rem;
   }
 }
+
+@media (min-width: 992px) {
+  .search-container {
+    text-align: left;
+  }
+
+  .search-chips {
+    margin-bottom: 0.6rem;
+  }
+}

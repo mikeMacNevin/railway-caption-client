@@ -34,6 +34,13 @@
     }
 }
 
+// Flush with the right edge of the page's columns.
+@media (min-width: 992px) {
+    .theme-toggle {
+        right: 0;
+    }
+}
+
 @media (max-width: 576px) {
     .theme-toggle {
         width: 34px;

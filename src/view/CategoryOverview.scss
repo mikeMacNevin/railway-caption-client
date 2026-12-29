@@ -204,26 +204,34 @@ $column-gap: 2.5rem;
     margin: 0 calc(#{$column-gap} / -2);
     text-align: left;
     overflow: hidden; // contains the float
+
+    // Finance and Sports have Bootstrap's .pt-1, which is !important too.
+    &.pt-1 {
+      padding-top: 0 !important;
+    }
+
     @include newspaper-columns(2);
 
     > .category-overview {
       float: left;
       max-width: none;
-      padding: 0.4rem 0 1rem;
+      padding: 0.65rem 0 1rem; // level with the first headlines
       border-left: none;
       border-radius: 0;
       background: none;
     }
 
+    // The -1px tucks the line above the first row out of sight - the page
+    // title or the nav bar already has one there.
     > .headline-feed {
       max-width: none;
-      margin: 0;
+      margin: -1px 0 0;
     }
 
     // Finance and Sports wrap each headline in a Bootstrap column.
     > .row {
       display: block;
-      margin: 0;
+      margin: -1px 0 0;
     }
 
     > .headline-feed > .headline-item,
@@ -241,15 +249,10 @@ $column-gap: 2.5rem;
       border-top: 1px solid var(--border);
     }
 
-    .category-overview-kicker {
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid var(--border-strong);
-    }
-
     .category-overview-headline {
       font-size: 2.1rem;
       line-height: 1.08;
-      margin: 0.7rem 0 0.8rem;
+      margin: 0.4rem 0 0.8rem;
       color: var(--headline);
     }
 
@@ -258,9 +261,25 @@ $column-gap: 2.5rem;
     }
   }
 
-  // The section title spans all the columns.
-  .home-container > .container-fluid > h2.current-page {
+  // The section title spans all the columns, over the same kind of line that
+  // separates them. (.px-0 is there to outrank the 680px rule in Home.scss.)
+  .home-container > h2.current-page,
+  .home-container > .container-fluid.px-0 > h2.current-page {
     max-width: none;
+    margin: 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  // Finance and Sports: the tabs share the title's line, on the right edge.
+  .home-container > h2.current-page + .container {
+    height: 0;
+    max-width: none;
+
+    > .btn-group {
+      padding-right: 0 !important; // over Bootstrap's .pe-3
+      transform: translateY(-0.1rem);
+    }
   }
 }
 

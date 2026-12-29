@@ -53,6 +53,19 @@ html, div#root, body {
   color: var(--text) !important;
 }
 
+// Desktop: the one width everything lines up to - masthead, nav bar, page
+// titles, columns and footer. It's the inside of Bootstrap's .container (its
+// width at each breakpoint, less its side padding).
+@media (min-width: 992px) {
+  :root { --page-width: calc(960px - 1.5rem); }
+}
+@media (min-width: 1200px) {
+  :root { --page-width: calc(1140px - 1.5rem); }
+}
+@media (min-width: 1400px) {
+  :root { --page-width: calc(1320px - 1.5rem); }
+}
+
 // Nearly every size in the app is in rem, so bumping the root size scales
 // all text up together on tablet/desktop without touching each component.
 @media (min-width: 768px) {

@@ -66,10 +66,16 @@ max-height: 100px;
 }
 
 @media (min-width: 992px) {
+    .header-container {
+        max-width: var(--page-width);
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .header-date {
         display: block;
         position: absolute;
-        left: 1.25rem;
+        left: 0;
         bottom: 0.4rem;
         font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
         font-size: 0.95rem;
