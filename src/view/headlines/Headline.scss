@@ -1,52 +1,54 @@
 @use "../../styles/variables";
 
+// One flowing line of text: the headline, then a small grey source and time.
+// Headlines always show in full - a line clamp here would cut off the source.
 .headline-item {
   padding: 0.65rem 0;
   border-bottom: 0.5px solid var(--border);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: break-word;
 
   &:last-child {
     border-bottom: none;
   }
 }
 
-.headline-row {
-  display: flex;
-  align-items: center; // keeps the source badge centered even when the headline wraps to 2 lines
-  gap: 0;
-  text-align: left;
+.headline-text {
+  font-weight: 400;
+  color: var(--headline);
+
+  &:hover {
+    color: var(--accent);
+  }
 }
 
+// Moves to the next line as a unit when it doesn't fit after the headline,
+// rather than splitting a name in two.
 .source-badge {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  flex: 0 0 108px;   // fixed width — all headlines start at the same column
-  min-width: 0;
-}
-
-.source-badge-top {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  min-width: 0;
+  max-width: 100%;
+  vertical-align: -0.1em;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--meta);
+  white-space: nowrap;
 }
 
 .source-icon {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
   border-radius: 2px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
 .source-name {
-  font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--body-text);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  color: inherit;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 
@@ -56,100 +58,17 @@
 }
 
 .source-time {
-  font-size: 0.7rem;
-  font-weight: 500;
-  color: var(--text);
-  opacity: 0.72;
-  padding-left: 17px; // lines up under source-name, past the icon + gap
-}
+  flex-shrink: 0;
 
-
-.headline-text {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  flex: 1;
-  font-size: 1.3rem;
-  line-height: 1.4;
-  font-weight: 400;
-  color: var(--headline);
-
-  &:hover {
-    color: var(--accent);
-  }
-}
-
-// Tablet/desktop: never truncate a source name. The column is wide enough
-// for most names on one line; the few longest (e.g. "National Geographic
-// Science") wrap to a second line rather than forcing every row to reserve
-// ~280px of headline space for them.
-@media (min-width: 768px) {
-  .source-badge {
-    flex-basis: 10.5rem;
-    padding-right: 0.75rem;
-  }
-
-  .source-badge-top {
-    align-items: flex-start;
-  }
-
-  .source-icon {
-    margin-top: 0.2em; // sits on the first line when the name wraps
-  }
-
-  .source-name {
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-    line-height: 1.25;
-  }
-
-  // Smaller type + a third line so nearly all headlines show in full.
-  // Short ones still sit on 1–2 lines; only very long (~140+ char)
-  // tabloid-style headlines get cut off.
-  .headline-text {
-    font-size: 1.1rem;
-    -webkit-line-clamp: 3;
+  &::before {
+    content: "·";
+    margin: 0 0.35em;
   }
 }
 
 @media (max-width: 576px) {
   .headline-item {
-    padding: 0.4rem 0;
-  }
-
-  // Phone: source + time sit on one line above the headline, so the
-  // headline gets the full row width instead of sharing it with a column.
-  .headline-row {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .source-badge {
-    flex: none;
-    flex-direction: row;
-    align-items: center;
-    gap: 0;
-    margin-bottom: 2px;
-  }
-
-  .source-name {
-    font-size: 0.72rem;
-  }
-
-  .source-time {
-    font-size: 0.65rem;
-    padding-left: 0;
-    white-space: nowrap;
-
-    &::before {
-      content: "·";
-      margin: 0 0.4em;
-    }
-  }
-
-  .headline-text {
+    padding: 0.5rem 0;
     font-size: 1.2rem;
   }
 }

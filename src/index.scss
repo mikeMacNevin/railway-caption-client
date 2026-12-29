@@ -15,6 +15,7 @@
   --text: #{variables.$primary};
   --body-text: #1a1a1a;
   --headline: #000000; // headline rows only - titles and navigation keep the brand navy (--text)
+  --meta: #6b6b6b; // source and time after a headline
   --accent: #{variables.$tertiary};
   --border: rgba(19, 60, 85, 0.12);
   --border-strong: rgba(19, 60, 85, 0.35);
@@ -30,6 +31,7 @@
   --text: #{variables.$light};
   --body-text: #D8D4C8;
   --headline: #{variables.$light};
+  --meta: #A3ABAE;
   --accent: #{variables.$tertiary};
   --border: rgba(248, 246, 240, 0.12);
   --border-strong: rgba(248, 246, 240, 0.30);
