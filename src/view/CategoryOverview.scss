@@ -1,3 +1,5 @@
+@use "sass:math";
+
 // The daily overview box above a page's headlines (beside them on desktop -
 // see .summary-layout below). Same 680px column as .headline-feed so its
 // edges line up with the list below it.
@@ -162,47 +164,109 @@
   margin: 0 0 0.6rem;
 }
 
-// Desktop: overview on the left, headlines on the right. Only when there
-// actually is an overview - without one the feed stays a single centered
-// column, exactly as before.
+// Desktop: laid out like a newspaper page. The overview is the lead story in
+// the first column and the headlines fill the columns beside it, then carry
+// on underneath it across the full width.
+//
+// That wrap is a plain float: the headlines are inline blocks, so each line
+// holds as many as fit beside the overview, and one more once it ends. It
+// needs no measuring, and it keeps the headlines in order from left to right.
+$column-gap: 2.5rem;
+
+@mixin newspaper-columns($count) {
+  $column: calc(100% / #{$count} - #{$column-gap} - 0.1px); // 0.1px: never wrap on rounding
+
+  // Column rules, drawn as backgrounds so they run unbroken down the page.
+  $lines: ();
+  $positions: ();
+  @for $i from 1 to $count {
+    $lines: append($lines, linear-gradient(var(--border-strong), var(--border-strong)), comma);
+    $positions: append($positions, percentage(math.div($i, $count)) 0, comma);
+  }
+  background: {
+    image: $lines;
+    position: $positions;
+    size: 1px 100%;
+    repeat: no-repeat;
+  }
+
+  > .category-overview,
+  > .headline-feed > .headline-item,
+  > .row > * {
+    width: $column;
+    margin: 0 calc(#{$column-gap} / 2);
+  }
+}
+
 @media (min-width: 992px) {
-  .summary-layout:has(> .category-overview) {
-    display: grid;
-    grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
-    gap: 2rem;
-    align-items: start;
+  .summary-layout {
+    // Lines the first and last columns up with the page edges.
+    margin: 0 calc(#{$column-gap} / -2);
+    text-align: left;
+    overflow: hidden; // contains the float
+    @include newspaper-columns(2);
 
     > .category-overview {
+      float: left;
+      max-width: none;
+      padding: 0.4rem 0 1rem;
+      border-left: none;
+      border-radius: 0;
+      background: none;
+    }
+
+    > .headline-feed {
       max-width: none;
       margin: 0;
     }
 
-    // Collapsed with "Show less", the box stays in view while the (much
-    // longer) headline list scrolls past. Expanded it can be taller than the
-    // screen, so it just scrolls with the page.
-    > .category-overview:not(.expanded):not(.server-rendered) {
-      position: sticky;
-      top: 1rem;
-    }
-
-    > .headline-feed,
-    > .empty-state {
-      max-width: none;
+    // Finance and Sports wrap each headline in a Bootstrap column.
+    > .row {
+      display: block;
       margin: 0;
     }
 
-    // Finance/Sports lay their headlines out two-up; beside the overview
-    // there's only room for one.
+    > .headline-feed > .headline-item,
     > .row > * {
-      flex: 0 0 auto;
-      width: 100%;
+      display: inline-block;
+      vertical-align: top;
+      max-width: none;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    // Rows line up along their tops, so the line between them goes there.
+    .headline-item {
+      border-bottom: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .category-overview-kicker {
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .category-overview-headline {
+      font-size: 2.1rem;
+      line-height: 1.08;
+      margin: 0.7rem 0 0.8rem;
+      color: var(--headline);
+    }
+
+    .category-overview-topic {
+      color: var(--headline);
     }
   }
 
-  // The section title normally matches the 680px feed; with the two-column
-  // layout it spans both.
-  .home-container:has(> .summary-layout > .category-overview) > .container-fluid > h2.current-page {
+  // The section title spans all the columns.
+  .home-container > .container-fluid > h2.current-page {
     max-width: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .summary-layout {
+    @include newspaper-columns(3);
   }
 }
 

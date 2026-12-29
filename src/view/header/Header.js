@@ -6,9 +6,17 @@ import topLogoDark from '../../assets/top-logo-dark.svg';
 import ThemeToggle from './ThemeToggle';
 
 function header() {
+    const today = new Date().toLocaleDateString('en-US', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+    });
 
     return (
         <div className="header-container">
+            {/* Desktop only, like the date line on a newspaper's front page. */}
+            <span className="header-date">{today}</span>
             {/* Wrapper exists purely so CSS can reflow these two into their
                 own row above the logo on mobile (see Header.scss) - on
                 desktop it's `display: contents` and disappears, leaving

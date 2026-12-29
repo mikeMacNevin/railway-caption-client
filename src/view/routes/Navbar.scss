@@ -221,3 +221,37 @@
         }
     }
 }
+
+// Desktop: a thin rule above and a double rule below, like the bar under a
+// newspaper's masthead.
+@media (min-width: 992px) {
+    .site-navbar {
+        margin-bottom: 0.75rem;
+        border-top: 1px solid var(--text);
+        border-bottom: 4px double var(--text);
+    }
+
+    .site-navbar-link {
+        padding-top: 0.6rem;
+        padding-bottom: 0.6rem;
+    }
+}
+
+// Small laptops: tighten the links so they and the search box fit on one row.
+@media (min-width: 992px) and (max-width: 1199px) {
+    .site-navbar-link {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        font-size: 0.82rem;
+        white-space: nowrap;
+
+        &::after {
+            left: 0.5rem;
+            right: 0.5rem;
+        }
+    }
+
+    .site-navbar-search input {
+        width: 120px;
+    }
+}

@@ -72,3 +72,14 @@
     font-size: 1.2rem;
   }
 }
+
+// Desktop: newspaper-style headlines, to go with the column layout in
+// CategoryOverview.scss.
+@media (min-width: 992px) {
+  .headline-text {
+    font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+}
