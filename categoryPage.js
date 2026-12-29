@@ -79,10 +79,12 @@ function renderOverview(page, overview) {
 }
 
 function renderHeadline(article) {
-  return `<div class="headline-item"><div class="headline-row"><span class="source-badge"><span class="source-badge-top">` +
+  return `<div class="headline-item">` +
+    `<a href="${escapeHtml(article.url)}" class="headline-text text-decoration-none" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a> ` +
+    `<span class="source-badge">` +
     (article.site_icon_url ? `<img src="${escapeHtml(article.site_icon_url)}" alt="" aria-hidden="true" class="source-icon" loading="lazy">` : '') +
     `<a href="${escapeHtml(article.website || '')}" class="source-name text-decoration-none" target="_blank" rel="noopener noreferrer">${escapeHtml(article.source)}</a>` +
-    `</span></span><a href="${escapeHtml(article.url)}" class="headline-text text-decoration-none" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a></div></div>`;
+    `</span></div>`;
 }
 
 function renderCategoryHtml({ page, overview, articles }) {
