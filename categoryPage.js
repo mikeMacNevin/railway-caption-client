@@ -13,6 +13,7 @@
 // stylesheet styles it before React takes over.
 
 const { PAGE_META } = require('./src/seoMeta');
+const { findSameStory } = require('./src/sameStory');
 const { getJson, escapeHtml, safeJson } = require('./briefingPage');
 
 // Keep in step with LABELS in src/view/CategoryOverview.js.
@@ -102,14 +103,26 @@ function renderHeadline(article) {
     `</span></div>`;
 }
 
+// Mirrors src/view/SameStory.js.
+function renderSameStory(story) {
+  if (!story) return '';
+  return `<section class="same-story" aria-labelledby="same-story-title">` +
+    `<div class="same-story-heading"><h3 id="same-story-title">Same story, different headlines</h3>` +
+    `<p>${story.outlets} politics outlets are on this one</p></div>` +
+    `<div class="same-story-headlines">${story.articles.map(renderHeadline).join('')}</div></section>`;
+}
+
 function renderCategoryHtml({ page, overview, articles }) {
   // No heading on the Front Page, as in Home.js.
   const title = page === HOME ? '' : (PAGE_META[page] || {}).title || '';
+  const sameStory = findSameStory(page, articles);
+  const listed = sameStory ? articles.filter((article) => !sameStory.articles.includes(article)) : articles;
   return `<div class="container home-container pt-1">` +
     (title ? `<div class="container-fluid px-0"><h2 class="current-page">${escapeHtml(title)}</h2></div>` : '') +
+    renderSameStory(sameStory) +
     `<div class="summary-layout">` +
     (overview ? renderOverview(page, overview) : '') +
-    `<div class="headline-feed">${articles.map(renderHeadline).join('')}</div></div></div>`;
+    `<div class="headline-feed">${listed.map(renderHeadline).join('')}</div></div></div>`;
 }
 
 function renderCategoryPreload({ page, overview, articles }) {

@@ -24,6 +24,10 @@ A Create React App frontend (React 19, react-router 7, react-bootstrap, SCSS) se
 - From 992px up, the Front Page and category pages are laid out like a newspaper: the overview floats in the first column and the headlines are inline blocks that wrap around it (`CategoryOverview.scss`). Two columns, then three from 1200px. The masthead, nav bar, page title, columns and footer all share one width, `--page-width` in `src/index.scss`, so their edges line up. Keep new desktop elements on it.
 - Check layout changes at phone, tablet and desktop widths. Recent work tuned headline sizing and truncation per breakpoint, so watch for regressions there.
 
+## Same story, different headlines
+
+The Politics page opens with one story as up to six outlets headline it. `src/sameStory.js` picks it from the headlines already on the page (no API or model call), and both `SameStory.js` and `categoryPage.js` render it. It needs at least four outlets, with at least one from each list in `SIDES`. Otherwise the box is left out. The lists are never shown to readers. If a politics source is added or renamed in the server's `newsSites.js`, update `SIDES`.
+
 ## Things in `public/` that must stay
 
 - `d1ec29a1aa9d9a68c1353668005d4862.txt`: the IndexNow key. It must match `server/seo/indexNow.js`.

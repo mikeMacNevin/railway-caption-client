@@ -1,5 +1,5 @@
 //React
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
@@ -13,7 +13,9 @@ import Sports from "./headlines/sports/Sports";
 import LoadingScreen from "./loading/LoadingScreen";
 import EmptyState from "./EmptyState";
 import CategoryOverview from "./CategoryOverview";
+import SameStory from "./SameStory";
 import { PAGE_META, DEFAULT_IMAGE } from "../seoMeta";
+import { findSameStory } from "../sameStory";
 import './Home.scss'
 
 // server.js writes a page's headlines into its initial HTML (see
@@ -51,6 +53,10 @@ function Home () {
   const [showLoadingScreen, setShowLoadingScreen] = useState(false);
   // A fresher list waiting behind the "N new headlines" button.
   const [pending, setPending] = useState(null);
+
+  // The headlines in the "Same story" box aren't repeated in the list below it.
+  const sameStory = useMemo(() => findSameStory(page, data), [page, data]);
+  const listed = sameStory ? data.filter((article) => !sameStory.articles.includes(article)) : data;
 
   const meta = PAGE_META[page] || PAGE_META['home'];
   const pageTitle = `${meta.title} | caption.news`;
@@ -229,6 +235,7 @@ function Home () {
               <h2 className="current-page">{sectionTitle}</h2>
             </div>
           )}
+          <SameStory story={sameStory} />
           <div className="summary-layout">
             <CategoryOverview page={page} />
 
@@ -236,7 +243,7 @@ function Home () {
               <EmptyState />
             ) : (
               <div className="headline-feed">
-                {data.map((article) => (
+                {listed.map((article) => (
                   <Headline key={article.url} article={article} />
                 ))}
               </div>
