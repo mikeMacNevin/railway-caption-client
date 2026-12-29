@@ -223,31 +223,48 @@
 }
 
 // Desktop: a thin rule above and a double rule below, like the bar under a
-// newspaper's masthead.
+// newspaper's masthead. It's as wide as the columns under it, with the first
+// link on their left edge and the search box on their right.
 @media (min-width: 992px) {
     .site-navbar {
-        margin-bottom: 0.75rem;
+        grid-template-columns: auto 1fr;
+        max-width: var(--page-width);
+        margin: 0 auto 0.75rem;
+        padding: 0;
         border-top: 1px solid var(--text);
         border-bottom: 4px double var(--text);
+    }
+
+    .site-navbar-spacer {
+        display: none;
+    }
+
+    .site-navbar-list {
+        justify-self: start;
+        margin-left: -0.9rem; // the first link's own padding
     }
 
     .site-navbar-link {
         padding-top: 0.6rem;
         padding-bottom: 0.6rem;
+        white-space: nowrap;
     }
 }
 
 // Small laptops: tighten the links so they and the search box fit on one row.
 @media (min-width: 992px) and (max-width: 1199px) {
+    .site-navbar-list {
+        margin-left: -0.45rem;
+    }
+
     .site-navbar-link {
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
         font-size: 0.82rem;
-        white-space: nowrap;
 
         &::after {
-            left: 0.5rem;
-            right: 0.5rem;
+            left: 0.45rem;
+            right: 0.45rem;
         }
     }
 

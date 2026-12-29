@@ -5,6 +5,7 @@ import axios from "axios";
 
 import Headline from "../headlines/Headline";
 import { PAGE_META } from "../../seoMeta";
+import "../CategoryOverview.scss";
 import "./Search.scss";
 
 const DEBOUNCE_MS = 300;
@@ -189,10 +190,13 @@ function Search() {
       )}
 
       {visibleResults.length > 0 && (
-        <div className="headline-feed">
-          {visibleResults.map((article) => (
-            <Headline key={article.url} article={article} />
-          ))}
+        // Same column layout as the section pages (CategoryOverview.scss).
+        <div className="summary-layout">
+          <div className="headline-feed">
+            {visibleResults.map((article) => (
+              <Headline key={article.url} article={article} />
+            ))}
+          </div>
         </div>
       )}
     </div>

@@ -39,6 +39,12 @@
     }
 }
 
+@media (min-width: 992px) {
+    .site-footer-inner {
+        max-width: var(--page-width);
+    }
+}
+
 // The bottom tab bar is fixed and ~124px tall on mobile (briefing row + icon
 // row) - give the footer enough clearance so it isn't hidden underneath it.
 @media (max-width: 767px) {
