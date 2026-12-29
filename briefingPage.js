@@ -28,15 +28,15 @@ const escapeHtml = (value) =>
 // Fetches JSON from the API with a short timeout and a small cache. Returns
 // the last good copy if the API is down, or null if there has never been one -
 // the page then just falls back to the normal client-rendered shell.
-async function getJson(pathAndQuery) {
+async function getJson(pathAndQuery, { ttlMs = CACHE_TTL_MS, timeoutMs = FETCH_TIMEOUT_MS } = {}) {
   if (!API_URL || typeof fetch !== 'function') return null;
 
   const url = `${API_URL.replace(/\/$/, '')}${pathAndQuery}`;
   const hit = cache.get(url);
-  if (hit && Date.now() - hit.fetchedAt < CACHE_TTL_MS) return hit.data;
+  if (hit && Date.now() - hit.fetchedAt < ttlMs) return hit.data;
 
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+    const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
     if (!response.ok) return hit ? hit.data : null;
     const data = await response.json();
     cache.set(url, { data, fetchedAt: Date.now() });

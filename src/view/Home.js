@@ -16,7 +16,7 @@ import CategoryOverview from "./CategoryOverview";
 import { PAGE_META, DEFAULT_IMAGE } from "../seoMeta";
 import './Home.scss'
 
-// server.js writes a category page's headlines into its initial HTML (see
+// server.js writes a page's headlines into its initial HTML (see
 // categoryPage.js) and leaves them in window.__CATEGORY_ARTICLES__. Starting
 // from that copy means the server-rendered list isn't blanked out and
 // refetched the moment React takes over. Used once, for the first page only.
@@ -25,7 +25,9 @@ let preloadedArticles = typeof window !== "undefined" ? window.__CATEGORY_ARTICL
 function takePreloadedArticles(page) {
   const pre = preloadedArticles;
   preloadedArticles = null;
-  return pre && pre.page === page ? pre.articles : null;
+  // An empty list means the server couldn't load the headlines in time, so
+  // fetch them here rather than showing an empty page.
+  return pre && pre.page === (page || 'home') && pre.articles.length > 0 ? pre.articles : null;
 }
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
@@ -68,6 +70,10 @@ function Home () {
       return undefined;
     }
 
+    // Set once the reader has moved to another page. Without it, a slow reply
+    // for the page they left would overwrite the headlines of the one they're on.
+    let cancelled = false;
+
     window.scrollTo(0, 0);
     setData([]);
     setIsLoading(true);
@@ -80,19 +86,24 @@ function Home () {
     axios
       .get(articlesEndpoint(page))
       .then((response) => {
-        setData(response.data.articles || []);
+        if (!cancelled) setData(response.data.articles || []);
       })
       .catch((err) => {
+        if (cancelled) return;
         console.log("fetch error:", err);
         setData([]);
       })
       .finally(() => {
+        if (cancelled) return;
         clearTimeout(loadingScreenTimer);
         setIsLoading(false);
         setShowLoadingScreen(false);
       });
 
-    return () => clearTimeout(loadingScreenTimer);
+    return () => {
+      cancelled = true;
+      clearTimeout(loadingScreenTimer);
+    };
   }, [page]);
 
   // Checks every couple of minutes while the tab is visible, and right away
@@ -158,56 +169,61 @@ function Home () {
     </div>
   );
 
+  // Shared by every layout below, including Finance and Sports.
+  const head = (
+    <Helmet>
+      <title>{pageTitle}</title>
+      <meta name="description" content={meta.description} />
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={meta.description} />
+      <meta property="og:url" content={`https://www.caption.news${page ? `/${page}` : ''}`} />
+      <meta property="og:type" content="website" />
+      <meta property="og:image" content={DEFAULT_IMAGE} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={meta.description} />
+      <meta name="twitter:image" content={DEFAULT_IMAGE} />
+      <script type="application/ld+json">{JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": meta.title,
+        "url": `https://www.caption.news${page ? `/${page}` : ''}`,
+        "itemListElement": data.map((article, index) => ({
+          "@type": "ListItem",
+          "position": index + 1,
+          "item": {
+            "@type": "NewsArticle",
+            "headline": article.title,
+            "url": article.url,
+            "publisher": {
+              "@type": "Organization",
+              "name": article.source,
+              "url": article.website,
+              "logo": {
+                "@type": "ImageObject",
+                "url": article.site_icon_url
+              }
+            },
+            "datePublished": article.created_at
+          }
+        }))
+      })}</script>
+    </Helmet>
+  );
+
     if (isLoading) {
-      return showLoadingScreen ? <LoadingScreen /> : null;
+      return (<>{head}{showLoadingScreen && <LoadingScreen />}</>);
     }
     if (data) {
       if (page === 'finance') {
-        return (<>{newHeadlines}<Finance financeArticle={data} currentPage={sectionTitle}/></>)}
+        return (<>{head}{newHeadlines}<Finance financeArticle={data} currentPage={sectionTitle}/></>)}
       if (page === 'sports') {
-        return (<>{newHeadlines}<Sports sportsArticle={data} currentPage={sectionTitle} /></>)}
+        return (<>{head}{newHeadlines}<Sports sportsArticle={data} currentPage={sectionTitle} /></>)}
       else {
         return (
         <div className="container home-container pt-1">
           {newHeadlines}
-          <Helmet>
-            <title>{pageTitle}</title>
-            <meta name="description" content={meta.description} />
-            <meta property="og:title" content={pageTitle} />
-            <meta property="og:description" content={meta.description} />
-            <meta property="og:url" content={`https://www.caption.news${page ? `/${page}` : ''}`} />
-            <meta property="og:type" content="website" />
-            <meta property="og:image" content={DEFAULT_IMAGE} />
-            <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:title" content={pageTitle} />
-            <meta name="twitter:description" content={meta.description} />
-            <meta name="twitter:image" content={DEFAULT_IMAGE} />
-            <script type="application/ld+json">{JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ItemList",
-              "name": meta.title,
-              "url": `https://www.caption.news${page ? `/${page}` : ''}`,
-              "itemListElement": data.map((article, index) => ({
-                "@type": "ListItem",
-                "position": index + 1,
-                "item": {
-                  "@type": "NewsArticle",
-                  "headline": article.title,
-                  "url": article.url,
-                  "publisher": {
-                    "@type": "Organization",
-                    "name": article.source,
-                    "url": article.website,
-                    "logo": {
-                      "@type": "ImageObject",
-                      "url": article.site_icon_url
-                    }
-                  },
-                  "datePublished": article.created_at
-                }
-              }))
-            })}</script>
-          </Helmet>
+          {head}
           {sectionTitle && (
             <div className="container-fluid px-0">
               <h2 className="current-page">{sectionTitle}</h2>
