@@ -1,0 +1,65 @@
+// "Same story, different headlines", between the page title and the columns.
+// The rows inside are ordinary .headline-item rows (Headline.scss).
+.same-story {
+  max-width: 680px; // lines up with .headline-feed
+  margin: 0 auto 1.25rem;
+  text-align: left;
+}
+
+.same-story-heading {
+  h3 {
+    font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--text);
+    margin: 0;
+  }
+
+  p {
+    font-size: 0.8rem;
+    color: var(--meta);
+    margin: 0.1rem 0 0.2rem;
+  }
+}
+
+// Tablet: two across, so the headlines really are side by side.
+@media (min-width: 768px) {
+  .same-story-headlines {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 2.5rem; // $column-gap in CategoryOverview.scss
+  }
+
+  .same-story-headlines > .headline-item {
+    border-bottom: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+// Desktop: the full page width, on the same columns as the headlines below.
+@media (min-width: 992px) {
+  .same-story {
+    max-width: none;
+    margin: 0;
+    padding: 0.6rem 0 0.5rem;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .same-story-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 0.4rem;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+@media (min-width: 1200px) {
+  .same-story-headlines {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
