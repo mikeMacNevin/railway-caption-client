@@ -1,7 +1,8 @@
 @use "../../styles/variables";
 
 // One flowing line of text: the headline, then a small grey source and time.
-// Headlines always show in full - a line clamp here would cut off the source.
+// Phones cut headlines at 100 characters (splitHeadline.js). Don't use a line
+// clamp for that: it would cut off the source too.
 .headline-item {
   padding: 0.65rem 0;
   border-bottom: 0.5px solid var(--border);
@@ -70,6 +71,16 @@
   .headline-item {
     padding: 0.5rem 0;
     font-size: 1.2rem;
+  }
+
+  // font-size: 0 rather than display: none, so the ellipsis can sit inside it.
+  .headline-rest {
+    font-size: 0;
+
+    &::before {
+      content: "…";
+      font-size: 1.2rem;
+    }
   }
 }
 

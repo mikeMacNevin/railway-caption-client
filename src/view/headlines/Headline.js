@@ -1,10 +1,12 @@
 import './Headline.scss';
 import { formatTimeAgo } from '../../formatTimeAgo';
+import { splitHeadline } from '../../splitHeadline';
 
 // The headline comes first and the source trails it on the same line, like
 // the end of a sentence. categoryPage.js renders the same markup on the
 // server, so change both together.
 function Headline({ article }) {
+  const { shown, rest } = splitHeadline(article.title);
   const timeAgo = article.created_at ? formatTimeAgo(article.created_at) : '';
 
   return (
@@ -15,7 +17,8 @@ function Headline({ article }) {
         target="_blank"
         rel="noopener noreferrer"
       >
-        {article.title}
+        {shown}
+        {rest && <span className="headline-rest">{rest}</span>}
       </a>{' '}
       <span className="source-badge">
         {article.site_icon_url && (
