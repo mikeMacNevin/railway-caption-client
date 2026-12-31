@@ -14,6 +14,7 @@
 
 const { PAGE_META } = require('./src/seoMeta');
 const { findSameStory } = require('./src/sameStory');
+const { splitHeadline } = require('./src/splitHeadline');
 const { getJson, escapeHtml, safeJson } = require('./briefingPage');
 
 // Keep in step with LABELS in src/view/CategoryOverview.js.
@@ -95,8 +96,10 @@ function renderOverview(page, overview) {
 }
 
 function renderHeadline(article) {
+  const { shown, rest } = splitHeadline(article.title);
+  const title = escapeHtml(shown) + (rest ? `<span class="headline-rest">${escapeHtml(rest)}</span>` : '');
   return `<div class="headline-item">` +
-    `<a href="${escapeHtml(article.url)}" class="headline-text text-decoration-none" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a> ` +
+    `<a href="${escapeHtml(article.url)}" class="headline-text text-decoration-none" target="_blank" rel="noopener noreferrer">${title}</a> ` +
     `<span class="source-badge">` +
     (article.site_icon_url ? `<img src="${escapeHtml(article.site_icon_url)}" alt="" aria-hidden="true" class="source-icon" loading="lazy">` : '') +
     `<a href="${escapeHtml(article.website || '')}" class="source-name text-decoration-none" target="_blank" rel="noopener noreferrer">${escapeHtml(article.source)}</a>` +
