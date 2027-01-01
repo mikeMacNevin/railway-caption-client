@@ -32,6 +32,10 @@ The Politics page opens with one story as up to six outlets headline it. `src/sa
 
 `src/lastVisit.js` keeps, in localStorage only, the newest headline a reader has been shown on each page. On their next visit (30+ minutes later), `NewSinceVisit.js` shows a count and `Headline.js` adds a "New" label. A headlines list needs a `<NewSinceVisit>` wrapper around it to get them. First visits, and visits where everything is new, show nothing. The privacy policy mentions this storage, so update it if that changes.
 
+## News by region
+
+The World page opens with a map (`RegionMap.js`, and `categoryPage.js` on the server). `/api/regions` sends every region's headlines at once. The shapes and ids are in `src/worldRegions.js`, and the ids must match `REGIONS` in the server's `routes/regions.js`. The outlets behind it are in the server's `scraper/regionFeeds.js`. The box isn't rendered when the API has nothing. The region a reader picks is kept in their browser only, which the privacy policy mentions.
+
 ## Things in `public/` that must stay
 
 - `d1ec29a1aa9d9a68c1353668005d4862.txt`: the IndexNow key. It must match `server/seo/indexNow.js`.

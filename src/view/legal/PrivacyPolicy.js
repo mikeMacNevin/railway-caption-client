@@ -29,7 +29,7 @@ function PrivacyPolicy() {
 
                 <h2>Cookies</h2>
                 <p>Google Analytics sets first- and third-party cookies to distinguish visitors and measure usage. You can block or delete cookies at any time through your browser settings; the site works fine without them, though we won't be able to tell you were here.</p>
-                <p>Your browser also stores your light or dark theme choice, and when you last looked at each section, so we can mark headlines that are new to you. That stays on your device and is never sent to us.</p>
+                <p>Your browser also stores your light or dark theme choice, and when you last looked at each section, so we can mark headlines that are new to you, and the region you last picked on the World page's map. That stays on your device and is never sent to us.</p>
 
                 <h2>Third-party links</h2>
                 <p>Every headline on caption.news links to the original article on the publisher's own website. Once you click through, you're on their site, subject to their privacy policy and practices — we have no control over, and no visibility into, what happens there.</p>
