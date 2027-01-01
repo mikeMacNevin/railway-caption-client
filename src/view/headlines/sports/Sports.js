@@ -42,7 +42,7 @@ const Sports = ({sportsArticle, currentPage}) => {
                     className={`btn ${activeTab === 'scores' ? 'btn-success' : 'btn-outline-secondary'}`}
                     onClick={() => { setScoresMounted(true); setActiveTab('scores'); }}
                 >
-                  Teams
+                  Games
                 </button>
 
 

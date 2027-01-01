@@ -11,7 +11,7 @@ import { resolveTheme } from '../../../../../theme';
 // again - confirmed that neither mutating an existing widget div nor
 // re-injecting the script re-triggers it. So unlike the TradingView web
 // component, this can't react live to a theme toggle: it reads the theme
-// once at mount (correct whenever the Teams tab is opened/reopened, since
+// once at mount (correct whenever the Games tab is opened/reopened, since
 // Scores unmounts on tab switch) and just leaves it as-is if the user
 // flips dark/light while already sitting on the tab, rather than forcing
 // a remount that would only leave the widget blank.
