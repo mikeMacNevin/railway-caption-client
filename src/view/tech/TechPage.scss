@@ -1,0 +1,362 @@
+// The Tech page: a constellation of the day's topics over the usual headline
+// columns, and headlines that "decode" as they appear (src/decodeText.js).
+//
+// The band runs the full width of the window, with its title, chips and
+// buttons on the page's shared edges. It's dark in both themes.
+
+.tech-page {
+  width: 100%;
+  min-width: 0;
+}
+
+// ---- The constellation (TopicSky.js, skyScene.js) ----
+
+.topic-sky {
+  --inner: min(680px, 100% - 24px); // lines up with .headline-feed
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.1rem;
+  color: #F8F6F0;
+  text-align: left;
+  background:
+    radial-gradient(60% 90% at 22% 30%, rgba(56, 111, 164, 0.42), transparent 70%),
+    radial-gradient(50% 80% at 82% 75%, rgba(89, 165, 216, 0.24), transparent 70%),
+    #06151F;
+
+  :focus-visible {
+    outline: 2px solid #84D2F6;
+    outline-offset: 2px;
+  }
+}
+
+// Sideways drags turn it, and up and down still scrolls the page.
+.topic-sky-view {
+  position: relative;
+  height: 335px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &.dragging {
+    cursor: grabbing;
+  }
+
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+}
+
+.topic-sky-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+
+  button {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0; // skyScene.js places and fades these
+    padding: 10px 12px;
+    border: 0;
+    background: none;
+    color: #F8F6F0;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-shadow: 0 0 10px #06151F, 0 0 4px #06151F;
+    cursor: pointer;
+    will-change: transform, opacity;
+
+    &:hover {
+      color: #84D2F6;
+    }
+  }
+
+  small {
+    margin-left: 0.4em;
+    font-size: 0.78em;
+    font-weight: 600;
+    color: #84D2F6;
+  }
+}
+
+.topic-sky-inner {
+  position: absolute;
+  inset: 0;
+  width: var(--inner);
+  margin: 0 auto;
+  pointer-events: none;
+
+  a,
+  button {
+    pointer-events: auto;
+  }
+
+  h2 {
+    position: relative; // for .decode-layer
+    width: fit-content;
+    margin: 0.9rem 0 0;
+    font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+    font-size: 1.6rem; // as h2.current-page
+    font-weight: 700;
+    color: #F8F6F0;
+    text-shadow: 0 0 10px #06151F, 0 0 4px #06151F;
+  }
+}
+
+.topic-sky-story {
+  position: absolute;
+  left: 0;
+  bottom: 0.7rem;
+  max-width: calc(100% - 48px);
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-shadow: 0 0 8px #06151F, 0 0 4px #06151F, 0 0 2px #06151F;
+
+  a {
+    color: #F8F6F0;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #59A5D8;
+    text-underline-offset: 3px;
+  }
+
+  span {
+    color: #A9D4F0;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+}
+
+.topic-sky-tools {
+  position: absolute;
+  right: -10px; // the icon, not its tap area, sits on the page edge
+  bottom: 4px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 6px solid transparent;
+    border-radius: 50%;
+    background: rgba(6, 21, 31, 0.8) padding-box;
+    color: #C9E6F8;
+
+    &:hover {
+      color: #FFF;
+      background-color: #133C55;
+    }
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+}
+
+.topic-sky-chips {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 10px max(12px, (100% - var(--page-width, 680px)) / 2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: #0B2838;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(132, 210, 246, 0.4);
+    border-radius: 22px;
+    background: none;
+    color: #F8F6F0;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    &:hover {
+      border-color: #84D2F6;
+    }
+
+    &[aria-pressed='true'] {
+      background: #84D2F6;
+      border-color: #84D2F6;
+      color: #06151F;
+    }
+  }
+
+  span {
+    margin-left: 0.35em;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+}
+
+@media (min-width: 768px) {
+  .topic-sky-view {
+    height: 430px;
+  }
+}
+
+@media (min-width: 992px) {
+  .topic-sky {
+    --inner: var(--page-width);
+  }
+
+  .topic-sky-chips {
+    flex-wrap: wrap;
+
+    button {
+      min-height: 36px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topic-sky-tools {
+    display: none; // nothing moves, so there's nothing to pause
+  }
+}
+
+// ---- The line over a topic's headlines ----
+
+.topic-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 680px; // lines up with .headline-feed
+  margin: 0 auto;
+  text-align: left;
+
+  h3 {
+    position: relative; // for .decode-layer
+    margin: 0;
+    font-family: 'Old Standard TT', Georgia, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  button {
+    flex: none;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--new);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 576px) {
+  .topic-bar {
+    padding-right: 6px;
+
+    h3 {
+      font-size: 1.15rem;
+    }
+  }
+}
+
+// Hidden rather than removed, so going back to all headlines doesn't refetch it.
+.topic-picked > .category-overview {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .topic-bar {
+    max-width: none;
+    border-bottom: 1px solid var(--border-strong);
+  }
+}
+
+// ---- Decoding headlines (src/decodeText.js) ----
+
+.tech-page .headline-item {
+  position: relative;
+}
+
+::highlight(undecoded) {
+  color: transparent;
+  text-shadow: none;
+}
+
+// Browsers without highlights.
+.decoding {
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.decode-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    text-align: center;
+    white-space: pre;
+    color: var(--accent);
+
+    &.settled {
+      color: inherit;
+    }
+  }
+}
+
+// ---- Headlines glide to their new places when a topic is picked ----
+// TechPage.js is the only place that starts a view transition.
+
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(*) {
+  animation-duration: 0.22s;
+}
+
+::view-transition-new(*) {
+  animation-duration: 0.4s;
+}
+
+// Keeps the phone's bottom bar on top of the headlines while they move.
+.switching-topic .fixed-bottom {
+  view-transition-name: bottom-nav;
+}
+
+::view-transition-group(bottom-nav) {
+  z-index: 10;
+}
+
+::view-transition-old(bottom-nav) {
+  display: none;
+}
+
+::view-transition-new(bottom-nav) {
+  animation: none;
+}

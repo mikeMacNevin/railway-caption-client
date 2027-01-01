@@ -15,6 +15,7 @@
 const { PAGE_META } = require('./src/seoMeta');
 const { findSameStory } = require('./src/sameStory');
 const { splitHeadline } = require('./src/splitHeadline');
+const { findTopics } = require('./src/techTopics');
 const { MAP_VIEWBOX, WORLD_REGIONS, openingRegion } = require('./src/worldRegions');
 const { getJson, escapeHtml, safeJson } = require('./briefingPage');
 
@@ -55,15 +56,22 @@ function categoryForPath(requestPath) {
 // the route is then served as the plain shell, exactly as before.
 async function loadCategory(page) {
   const options = page === HOME ? HOME_FETCH : undefined;
-  const [overview, articlesResponse, regionsResponse] = await Promise.all([
+  const [overview, articlesResponse, regionsResponse, weekResponse] = await Promise.all([
     getJson(page === HOME ? '/api/summary' : `/api/summary/category/${page}`, options),
     getJson(`/api/articles/${page}`, options),
     page === 'world' ? getJson('/api/regions') : null,
+    page === 'tech' ? getJson('/api/articles/tech/week') : null,
   ]);
   const articles = (articlesResponse && articlesResponse.articles) || [];
   const hasOverview = overview && Array.isArray(overview.paragraphs);
   if (!hasOverview && articles.length === 0) return null;
-  return { page, overview: hasOverview ? { ...overview, page } : null, articles, regions: (regionsResponse && regionsResponse.regions) || null };
+  return {
+    page,
+    overview: hasOverview ? { ...overview, page } : null,
+    articles,
+    regions: (regionsResponse && regionsResponse.regions) || null,
+    week: (weekResponse && weekResponse.articles) || null,
+  };
 }
 
 function formatDate(isoDate) {
@@ -142,24 +150,47 @@ function renderRegionMap(regions, articles) {
     `</div></section>`;
 }
 
-function renderCategoryHtml({ page, overview, articles, regions }) {
+// Mirrors src/view/tech/TopicSky.js, with an empty sky. The chips do nothing
+// until it takes over.
+function renderTopicSky(title, topics, articles) {
+  const chips = topics.map((topic) =>
+    `<button type="button" aria-pressed="false">${escapeHtml(topic.name)}<span>${topic.articles.length}</span></button>`).join('');
+  return `<section class="topic-sky" aria-label="Tech topics"><div class="topic-sky-view"><div class="topic-sky-inner">` +
+    `<h2>${escapeHtml(title)}</h2><p class="topic-sky-story"><span>Drag to turn · tap a topic to filter</span></p></div></div>` +
+    `<div class="topic-sky-chips" role="group" aria-label="Filter headlines by topic">` +
+    `<button type="button" aria-pressed="true">All<span>${articles.length}</span></button>${chips}</div></section>`;
+}
+
+function renderCategoryHtml({ page, overview, articles, regions, week }) {
   // No heading on the Front Page, as in Home.js.
   const title = page === HOME ? '' : (PAGE_META[page] || {}).title || '';
   const sameStory = findSameStory(page, articles);
   const listed = sameStory ? articles.filter((article) => !sameStory.articles.includes(article)) : articles;
-  return `<div class="container home-container pt-1">` +
-    (title ? `<div class="container-fluid px-0"><h2 class="current-page">${escapeHtml(title)}</h2></div>` : '') +
+  const topics = page === 'tech' ? findTopics(articles, week || []) : [];
+  const hasSky = topics.length > 0;
+  return (hasSky ? `<div class="tech-page">${renderTopicSky(title, topics, articles)}` : '') +
+    `<div class="container home-container pt-1">` +
+    (title && !hasSky ? `<div class="container-fluid px-0"><h2 class="current-page">${escapeHtml(title)}</h2></div>` : '') +
     renderRegionMap(regions, articles) +
     renderSameStory(sameStory) +
     `<div class="summary-layout">` +
     (overview ? renderOverview(page, overview) : '') +
-    `<div class="headline-feed">${listed.map(renderHeadline).join('')}</div></div></div>`;
+    `<div class="headline-feed">${listed.map(renderHeadline).join('')}</div></div></div>` +
+    (hasSky ? '</div>' : '');
 }
 
-function renderCategoryPreload({ page, overview, articles, regions }) {
+// Only the older headlines the topics use, not the whole week.
+function topicsWeek(articles, week) {
+  const shown = new Set(articles.map((article) => article.url));
+  const used = new Set(findTopics(articles, week).flatMap((topic) => topic.articles));
+  return [...used].filter((article) => !shown.has(article.url)).sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
+}
+
+function renderCategoryPreload({ page, overview, articles, regions, week }) {
   return `<script>window.__CATEGORY_OVERVIEW__=${safeJson(overview)};` +
     `window.__CATEGORY_ARTICLES__=${safeJson({ page, articles })};` +
-    `${regions ? `window.__WORLD_REGIONS__=${safeJson(regions)};` : ''}</script>`;
+    `${regions ? `window.__WORLD_REGIONS__=${safeJson(regions)};` : ''}` +
+    `${week ? `window.__TECH_WEEK__=${safeJson(topicsWeek(articles, week))};` : ''}</script>`;
 }
 
 module.exports = { categoryForPath, loadCategory, renderCategoryHtml, renderCategoryPreload };
