@@ -111,7 +111,7 @@ function renderSameStory(story) {
   if (!story) return '';
   return `<section class="same-story" aria-labelledby="same-story-title">` +
     `<div class="same-story-heading"><h3 id="same-story-title">Same story, different headlines</h3>` +
-    `<p>${story.outlets} politics outlets are on this one</p></div>` +
+    `<p>How ${story.outlets} outlets are covering it</p></div>` +
     `<div class="same-story-headlines">${story.articles.map(renderHeadline).join('')}</div></section>`;
 }
 
