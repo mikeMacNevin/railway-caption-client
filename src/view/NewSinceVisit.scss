@@ -1,0 +1,19 @@
+// "8 new since your last visit", above a page's headlines.
+.new-since-visit {
+  max-width: 680px; // lines up with .headline-feed
+  margin: 0 auto 0.75rem;
+  font-size: 0.85rem;
+  text-align: left;
+  color: var(--meta);
+
+  strong {
+    color: var(--new);
+  }
+}
+
+@media (min-width: 992px) {
+  .new-since-visit {
+    max-width: none;
+    margin: 0.6rem 0;
+  }
+}

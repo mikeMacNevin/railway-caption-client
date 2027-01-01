@@ -28,6 +28,10 @@ A Create React App frontend (React 19, react-router 7, react-bootstrap, SCSS) se
 
 The Politics page opens with one story as up to six outlets headline it. `src/sameStory.js` picks it from the headlines already on the page (no API or model call), and both `SameStory.js` and `categoryPage.js` render it. It needs at least four outlets, with at least one from each list in `SIDES`. Otherwise the box is left out. The lists are never shown to readers. If a politics source is added or renamed in the server's `newsSites.js`, update `SIDES`.
 
+## New since your last visit
+
+`src/lastVisit.js` keeps, in localStorage only, the newest headline a reader has been shown on each page. On their next visit (30+ minutes later), `NewSinceVisit.js` shows a count and `Headline.js` adds a "New" label. A headlines list needs a `<NewSinceVisit>` wrapper around it to get them. First visits, and visits where everything is new, show nothing. The privacy policy mentions this storage, so update it if that changes.
+
 ## Things in `public/` that must stay
 
 - `d1ec29a1aa9d9a68c1353668005d4862.txt`: the IndexNow key. It must match `server/seo/indexNow.js`.

@@ -38,6 +38,13 @@
   white-space: nowrap;
 }
 
+.source-new {
+  flex-shrink: 0;
+  margin-right: 0.5em;
+  font-weight: 700;
+  color: var(--new);
+}
+
 .source-icon {
   width: 14px;
   height: 14px;
