@@ -14,6 +14,7 @@ import LoadingScreen from "./loading/LoadingScreen";
 import EmptyState from "./EmptyState";
 import CategoryOverview from "./CategoryOverview";
 import SameStory from "./SameStory";
+import NewSinceVisit from "./NewSinceVisit";
 import { PAGE_META, DEFAULT_IMAGE } from "../seoMeta";
 import { findSameStory } from "../sameStory";
 import './Home.scss'
@@ -235,6 +236,7 @@ function Home () {
               <h2 className="current-page">{sectionTitle}</h2>
             </div>
           )}
+          <NewSinceVisit key={page || 'home'} page={page || 'home'} articles={data}>
           <SameStory story={sameStory} />
           <div className="summary-layout">
             <CategoryOverview page={page} />
@@ -249,6 +251,7 @@ function Home () {
               </div>
             )}
           </div>
+          </NewSinceVisit>
           </div>
           )
         }

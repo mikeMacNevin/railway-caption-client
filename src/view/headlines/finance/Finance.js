@@ -2,6 +2,7 @@ import TradingViewWidget from "./TradingViewWidget";
 import Headline from "../Headline";
 import EmptyState from "../../EmptyState";
 import CategoryOverview from "../../CategoryOverview";
+import NewSinceVisit from "../../NewSinceVisit";
 import { Row, Col } from 'react-bootstrap'; // if not already using react-bootstrap
 
 import './finance.css'
@@ -44,6 +45,7 @@ const Finance = ({financeArticle, currentPage}) => {
           ) : (
                // The overview belongs to the News tab only - Markets leads
                // with the chart instead of pushing it below a block of text.
+               <NewSinceVisit page="finance" articles={financeArticle}>
                <div className="summary-layout pt-1 pb-5">
                 <CategoryOverview page="finance" />
                 {financeArticle.length === 0 ? (
@@ -58,6 +60,7 @@ const Finance = ({financeArticle, currentPage}) => {
                   </Row>
                 )}
               </div>
+              </NewSinceVisit>
               )}
         </div>
             </div>

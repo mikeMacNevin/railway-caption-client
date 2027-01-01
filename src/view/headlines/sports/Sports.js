@@ -4,6 +4,7 @@ import Headline from "../Headline";
 import Scores from "./Scores/Scores";
 import EmptyState from "../../EmptyState";
 import CategoryOverview from "../../CategoryOverview";
+import NewSinceVisit from "../../NewSinceVisit";
 import { Row, Col } from 'react-bootstrap'; // if not already using react-bootstrap
 
 import './sports.scss'
@@ -54,6 +55,7 @@ const Sports = ({sportsArticle, currentPage}) => {
             </div>
           )}
           {activeTab !== 'scores' && (
+         <NewSinceVisit page="sports" articles={sportsArticle}>
          <div className="summary-layout pt-1 pb-5">
         <CategoryOverview page="sports" />
         {sportsArticle.length === 0 ? (
@@ -68,6 +70,7 @@ const Sports = ({sportsArticle, currentPage}) => {
           </Row>
         )}
       </div>
+      </NewSinceVisit>
 
           )}
         </div>
