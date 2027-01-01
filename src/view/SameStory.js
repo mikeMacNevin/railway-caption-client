@@ -12,7 +12,7 @@ function SameStory({ story }) {
     <section className="same-story" aria-labelledby="same-story-title">
       <div className="same-story-heading">
         <h3 id="same-story-title">Same story, different headlines</h3>
-        <p>{story.outlets} politics outlets are on this one</p>
+        <p>How {story.outlets} outlets are covering it</p>
       </div>
       <div className="same-story-headlines">
         {story.articles.map((article) => (

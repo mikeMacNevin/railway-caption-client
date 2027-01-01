@@ -37,14 +37,33 @@ const STOPWORDS = new Set((
   'political politics washington federal bill law vote'
 ).split(' '));
 
-// "Cuba's" and "Cuba", "strikes" and "strike" are the same word here.
+// What happened, rather than who or where. These can tie two headlines about
+// one subject together, but never start a story on their own: "strike" would
+// put a strike on Cuba and one on Iran in the same box.
+const ACTIONS = new Set((
+  'strike attack war military force troop drone missile bomb threat threaten threatened warn warning fight kill ' +
+  'killed death dead shooting arrest arrested police protest crisis conflict peace deal talk plan rule ruling ' +
+  'judge court supreme lawsuit trial charge investigation probe order ban block approve approval cut tax cost ' +
+  'price job fund funding election poll voter campaign candidate race win lose loss power security policy crackdown ' +
+  'claim question answer demand urge defend push support oppose slam blast mull weigh consider reveal face big ' +
+  'top best worst good bad old long high low world country nation people family men women woman man million billion'
+).split(' '));
+
+const PLACES = {
+  cuban: 'cuba', iranian: 'iran', iraqi: 'iraq', israeli: 'israel', russian: 'russia', ukrainian: 'ukraine',
+  chinese: 'china', mexican: 'mexico', canadian: 'canada', venezuelan: 'venezuela', syrian: 'syria',
+  palestinian: 'palestine', taiwanese: 'taiwan', european: 'europe',
+};
+
+// "Cuba's", "Cubans" and "Cuba", or "strikes" and "strike", are the same word
+// here.
 function words(title) {
   const found = new Set();
   const plain = title.toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z0-9\s]/g, ' ');
   for (let word of plain.split(/\s+/)) {
     if (word.length > 4 && word.endsWith('s') && !word.endsWith('ss')) word = word.slice(0, -1);
     if (word.length < 3 || /^\d+$/.test(word) || STOPWORDS.has(word)) continue;
-    found.add(word);
+    found.add(PLACES[word] || word);
   }
   return found;
 }
@@ -65,7 +84,7 @@ function commonWords(items, min) {
   return [...byWord].filter(([, using]) => outletCount(using) >= min);
 }
 
-// A story is one word many outlets share ("Cuba"), narrowed to headlines that
+// A story is one subject many outlets name ("Cuba"), narrowed to headlines that
 // also use another word that recurs alongside it ("strike", "attack"). One
 // shared word alone would pull in anything else about the same subject.
 function storyAround(word, using) {
@@ -103,6 +122,7 @@ function findSameStory(page, articles) {
   const items = articles.map((article) => ({ article, words: words(article.title) }));
   let top = null;
   for (const [word, using] of commonWords(items, MIN_OUTLETS)) {
+    if (ACTIONS.has(word)) continue;
     const story = storyAround(word, using);
     const picks = bestPerOutlet(story);
     if (picks.length < MIN_OUTLETS) continue;
