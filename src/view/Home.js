@@ -10,6 +10,7 @@ import axios from "axios";
 import Headline from "./headlines/Headline";
 import Finance from "./headlines/finance/Finance";
 import Sports from "./headlines/sports/Sports";
+import TechPage from "./tech/TechPage";
 import LoadingScreen from "./loading/LoadingScreen";
 import EmptyState from "./EmptyState";
 import CategoryOverview from "./CategoryOverview";
@@ -177,7 +178,7 @@ function Home () {
     </div>
   );
 
-  // Shared by every layout below, including Finance and Sports.
+  // Shared by every layout below, including Finance, Sports and Tech.
   const head = (
     <Helmet>
       <title>{pageTitle}</title>
@@ -225,6 +226,9 @@ function Home () {
     if (data) {
       if (page === 'finance') {
         return (<>{head}{newHeadlines}<Finance financeArticle={data} currentPage={sectionTitle}/></>)}
+      // For a moment after switching sections, data is still the last section's.
+      if (page === 'tech' && data[0]?.page === 'tech') {
+        return (<>{head}<TechPage articles={data} title={sectionTitle} newHeadlines={newHeadlines} /></>)}
       if (page === 'sports') {
         return (<>{head}{newHeadlines}<Sports sportsArticle={data} currentPage={sectionTitle} /></>)}
       else {

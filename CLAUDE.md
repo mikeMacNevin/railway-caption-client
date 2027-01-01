@@ -36,6 +36,12 @@ The Politics page opens with one story as up to six outlets headline it. `src/sa
 
 The World page opens with a map (`RegionMap.js`, and `categoryPage.js` on the server). `/api/regions` sends every region's headlines at once. The shapes and ids are in `src/worldRegions.js`, and the ids must match `REGIONS` in the server's `routes/regions.js`. The outlets behind it are in the server's `scraper/regionFeeds.js`. The box isn't rendered when the API has nothing. The region a reader picks is kept in their browser only, which the privacy policy mentions.
 
+## Tech topics
+
+The Tech page (`src/view/tech/`) opens with a constellation of the day's topics. Picking one filters the headlines to it and adds older ones from the past week (`/api/articles/tech/week`), newest first. `src/techTopics.js` sorts headlines into topics with word lists (no model call), and `categoryPage.js` uses it too. `skyScene.js` draws the sky on a 2D canvas, outside React. The sky isn't shown when fewer than three topics have headlines.
+
+Headlines on this page "decode" as they appear (`src/decodeText.js`). `DECODE_SECONDS` sets the speed. All of it holds still under `prefers-reduced-motion`.
+
 ## Things in `public/` that must stay
 
 - `d1ec29a1aa9d9a68c1353668005d4862.txt`: the IndexNow key. It must match `server/seo/indexNow.js`.
