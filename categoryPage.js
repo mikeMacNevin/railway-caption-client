@@ -15,6 +15,7 @@
 const { PAGE_META } = require('./src/seoMeta');
 const { findSameStory } = require('./src/sameStory');
 const { splitHeadline } = require('./src/splitHeadline');
+const { MAP_VIEWBOX, WORLD_REGIONS, openingRegion } = require('./src/worldRegions');
 const { getJson, escapeHtml, safeJson } = require('./briefingPage');
 
 // Keep in step with LABELS in src/view/CategoryOverview.js.
@@ -54,14 +55,15 @@ function categoryForPath(requestPath) {
 // the route is then served as the plain shell, exactly as before.
 async function loadCategory(page) {
   const options = page === HOME ? HOME_FETCH : undefined;
-  const [overview, articlesResponse] = await Promise.all([
+  const [overview, articlesResponse, regionsResponse] = await Promise.all([
     getJson(page === HOME ? '/api/summary' : `/api/summary/category/${page}`, options),
     getJson(`/api/articles/${page}`, options),
+    page === 'world' ? getJson('/api/regions') : null,
   ]);
   const articles = (articlesResponse && articlesResponse.articles) || [];
   const hasOverview = overview && Array.isArray(overview.paragraphs);
   if (!hasOverview && articles.length === 0) return null;
-  return { page, overview: hasOverview ? { ...overview, page } : null, articles };
+  return { page, overview: hasOverview ? { ...overview, page } : null, articles, regions: (regionsResponse && regionsResponse.regions) || null };
 }
 
 function formatDate(isoDate) {
@@ -115,22 +117,49 @@ function renderSameStory(story) {
     `<div class="same-story-headlines">${story.articles.map(renderHeadline).join('')}</div></section>`;
 }
 
-function renderCategoryHtml({ page, overview, articles }) {
+// Mirrors src/view/RegionMap.js, which takes over with the reader's own region.
+// The buttons do nothing until then.
+function renderRegionMap(regions, articles) {
+  const filled = (regions || []).filter((region) => region.articles.length > 0);
+  if (filled.length === 0) return '';
+  const current = openingRegion(filled, articles);
+  const available = WORLD_REGIONS.filter(({ id }) => filled.some((region) => region.id === id));
+  const { name } = WORLD_REGIONS.find(({ id }) => id === current.id);
+  const selected = (id) => (id === current.id ? ' selected' : '');
+  const land = WORLD_REGIONS.map((region) =>
+    `<path class="region-map-land${available.includes(region) ? selected(region.id) : ' empty'}" d="${region.path}"></path>`).join('');
+  const buttons = available.map((region) =>
+    `<button type="button" class="region-map-button${selected(region.id)}" aria-pressed="${region.id === current.id}">${region.name}</button>`).join('');
+  const more = current.articles.length > 4
+    ? `<button type="button" class="region-map-more">More from ${name}</button>`
+    : '';
+  return `<section class="region-map" aria-labelledby="region-map-title">` +
+    `<div class="region-map-heading"><h3 id="region-map-title">News by region</h3><p>Pick a part of the world</p></div>` +
+    `<div class="region-map-body"><div class="region-map-picker">` +
+    `<svg class="region-map-world" viewBox="${MAP_VIEWBOX}" aria-hidden="true">${land}</svg>` +
+    `<div class="region-map-buttons" role="group" aria-label="Regions">${buttons}</div></div>` +
+    `<div class="region-map-headlines"><h4 aria-live="polite">${name}</h4>${current.articles.map(renderHeadline).join('')}${more}</div>` +
+    `</div></section>`;
+}
+
+function renderCategoryHtml({ page, overview, articles, regions }) {
   // No heading on the Front Page, as in Home.js.
   const title = page === HOME ? '' : (PAGE_META[page] || {}).title || '';
   const sameStory = findSameStory(page, articles);
   const listed = sameStory ? articles.filter((article) => !sameStory.articles.includes(article)) : articles;
   return `<div class="container home-container pt-1">` +
     (title ? `<div class="container-fluid px-0"><h2 class="current-page">${escapeHtml(title)}</h2></div>` : '') +
+    renderRegionMap(regions, articles) +
     renderSameStory(sameStory) +
     `<div class="summary-layout">` +
     (overview ? renderOverview(page, overview) : '') +
     `<div class="headline-feed">${listed.map(renderHeadline).join('')}</div></div></div>`;
 }
 
-function renderCategoryPreload({ page, overview, articles }) {
+function renderCategoryPreload({ page, overview, articles, regions }) {
   return `<script>window.__CATEGORY_OVERVIEW__=${safeJson(overview)};` +
-    `window.__CATEGORY_ARTICLES__=${safeJson({ page, articles })};</script>`;
+    `window.__CATEGORY_ARTICLES__=${safeJson({ page, articles })};` +
+    `${regions ? `window.__WORLD_REGIONS__=${safeJson(regions)};` : ''}</script>`;
 }
 
 module.exports = { categoryForPath, loadCategory, renderCategoryHtml, renderCategoryPreload };
